@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AICO Coffee Analytics - Dashboard</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  
+  
+  <meta name="description" content="AICO Coffee Analytics Premium Dashboard - Advanced real-time monitoring and analytics for coffee machines with stunning UI">
+  <meta name="keywords" content="coffee, analytics, dashboard, monitoring, real-time, premium, AI, IoT">
+  <meta name="author" content="AICO Systems">
+  <meta name="theme-color" content="#6366f1">
+  
+  
+  <link rel="manifest" href="manifest.json">
+  
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://coffee.aico.systems/">
+  <meta property="og:title" content="AICO Coffee Counter ">
+  <meta property="og:description" content="Advanced real-time coffee machine monitoring with premium UI">
+  <meta property="og:image" content="og-image.png">
+  
+  
+  <link rel="dns-prefetch" href="//fonts.googleapis.com">
+  <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+</head>
+<body>
+
+  
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+  <img src="aico.png" alt="AICO Logo" class="logo-img" />
+</div>
+
+      <div>
+        <h1 class="header-title">AICO Coffee Counter</h1>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="header-btn" onclick="window.location.href='history.html'">
+  <i class="fas fa-stats-alt" style="margin-right: 0.5rem;"></i>
+  Geçmiş Veriler
+</button>
+
+      <button class="header-btn" onclick="window.location.reload()">
+        <i class="fas fa-sync-alt" style="margin-right: 0.5rem;"></i>
+        Yenile
+      </button>
+      <button class="header-btn" style="background: var(--gradient-success);">
+        <i class="fas fa-download" style="margin-right: 0.5rem;"></i>
+        Rapor İndir
+      </button>
+    </div>
+  </header>
+
+  
+    <section class="stats-grid">
+      <article class="stat-card" data-stat="24h">
+        <div class="stat-header">
+          <h2 class="stat-title">24 Saatlik Satış</h2>
+          <div class="stat-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+        </div>
+        <div class="stat-value" id="coffee-24h">
+          <span class="skeleton">0</span>
+        </div>
+        <div class="stat-description">
+          Bugünkü toplam kahve satışı
+          <span class="stat-trend positive" id="trend-24h">
+            <i class="fas fa-arrow-up"></i>
+            <span>+0%</span>
+          </span>
+        </div>
+        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gray-200); font-size: 0.75rem; color: var(--gray-500);">
+          <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>
+          Son güncelleme: <span id="last-update-24h">Yükleniyor...</span>
+        </div>
+      </article>
+
+      <article class="stat-card success" data-stat="week">
+        <div class="stat-header">
+          <h2 class="stat-title">Haftalık Satış</h2>
+          <div class="stat-icon success">
+            <i class="fas fa-calendar-week"></i>
+          </div>
+        </div>
+        <div class="stat-value" id="coffee-week">
+          <span class="skeleton">0</span>
+        </div>
+        <div class="stat-description">
+          Son 7 günün toplam satışı
+          <span class="stat-trend positive" id="trend-week">
+            <i class="fas fa-arrow-up"></i>
+            <span>+0%</span>
+          </span>
+        </div>
+        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gray-200); font-size: 0.75rem; color: var(--gray-500);">
+          <i class="fas fa-chart-bar" style="margin-right: 0.5rem;"></i>
+          Günlük ortalama: <span id="weekly-average">--</span>
+        </div>
+      </article>
+
+      <article class="stat-card warning" data-stat="month">
+        <div class="stat-header">
+          <h2 class="stat-title">Aylık Satış</h2>
+          <div class="stat-icon warning">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+        </div>
+        <div class="stat-value" id="coffee-month">
+          <span class="skeleton">0</span>
+        </div>
+        <div class="stat-description">
+          Bu ayın toplam satışı
+          <span class="stat-trend positive" id="trend-month">
+            <i class="fas fa-arrow-up"></i>
+            <span>+0%</span>
+          </span>
+        </div>
+        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gray-200); font-size: 0.75rem; color: var(--gray-500);">
+          <i class="fas fa-target" style="margin-right: 0.5rem;"></i>
+          Hedef: <span style="color: var(--warning-600); font-weight: 600;">5000 satış</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="status-section">
+      <header class="section-header">
+        <h2 class="section-title">🖥️ Cihaz Durumu ve Performans</h2>
+        <p class="section-subtitle">
+          Kahve makinelerinizin anlık durumu, performans metrikleri ve sistem sağlığı bilgileri
+        </p>
+        <div style="margin-top: 1.5rem; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; font-size: 0.875rem; color: var(--gray-600);">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <div style="width: 12px; height: 12px; background: #10b981; border-radius: 50%;"></div>
+            Aktif Cihaz
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <div style="width: 12px; height: 12px; background: #ef4444; border-radius: 50%;"></div>
+            Pasif Cihaz
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <div style="width: 12px; height: 12px; background: #f59e0b; border-radius: 50%;"></div>
+            Bakım Gerekli
+          </div>
+        </div>
+      </header>
+      
+      <div class="device-grid" id="device-grid">
+        <div class="device-card skeleton-card"></div>
+        <div class="device-card skeleton-card"></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <div class="stat-header">
+          <h2 class="stat-title">Günlük Ortalama</h2>
+          <div class="stat-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+        </div>
+        <div class="stat-value" id="daily-average">
+          <span class="skeleton">0</span>
+        </div>
+        <div class="stat-description">
+          30 günlük ortalama kahve satışı
+        </div>
+        <div style="margin-top: 1rem; height: 40px; background: var(--gray-100); border-radius: 0.5rem; position: relative; overflow: hidden;">
+          <div style="position: absolute; bottom: 0; left: 0; height: 60%; width: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6); border-radius: 0.5rem; opacity: 0.3;"></div>
+          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; color: var(--gray-600);">
+            Performans Grafiği
+          </div>
+        </div>
+      </article>
+
+      <article class="stat-card success">
+        <div class="stat-header">
+          <h2 class="stat-title">Yoğun Saat</h2>
+          <div class="stat-icon success">
+            <i class="fas fa-fire"></i>
+          </div>
+        </div>
+        <div class="stat-value" id="peak-hour">
+          <span class="skeleton">--:--</span>
+        </div>
+        <div class="stat-description">
+          En yoğun satış saati
+        </div>
+        <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <span style="padding: 0.25rem 0.75rem; background: var(--success-50); color: var(--success-700); border-radius: 1rem; font-size: 0.75rem; font-weight: 600;">
+            ☕ Yoğun
+          </span>
+          <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-600); border-radius: 1rem; font-size: 0.75rem;">
+            📊 Analiz
+          </span>
+        </div>
+      </article>
+
+      <article class="stat-card warning">
+        <div class="stat-header">
+          <h2 class="stat-title">Sistem Sağlığı</h2>
+          <div class="stat-icon warning">
+            <i class="fas fa-heart-pulse"></i>
+          </div>
+        </div>
+        <div class="stat-value" id="system-health">
+          <span class="skeleton">98%</span>
+        </div>
+        <div class="stat-description">
+          Genel sistem durumu ve uptime
+        </div>
+        <div style="margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.75rem;">
+          <div style="text-align: center; padding: 0.5rem; background: var(--success-50); border-radius: 0.5rem; color: var(--success-700);">
+            <div style="font-weight: 700;">99.9%</div>
+            <div>Uptime</div>
+          </div>
+          <div style="text-align: center; padding: 0.5rem; background: var(--primary-50); border-radius: 0.5rem; color: var(--primary-700);">
+            <div style="font-weight: 700;">2.3s</div>
+            <div>Response</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="status-section" style="margin-top: 2rem;">
+      <header class="section-header">
+        <h2 class="section-title">🧠 AI Destekli İçgörüler</h2>
+        <p class="section-subtitle">
+          Makine öğrenimi algoritmaları ile üretilen akıllı analizler ve öneriler
+        </p>
+      </header>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        <div style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.05)); border: 2px solid rgba(99, 102, 241, 0.2); border-radius: 1.5rem; padding: 2rem;">
+          <div style="display: flex; items: center; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="width: 48px; height: 48px; background: var(--gradient-primary); border-radius: 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
+              <i class="fas fa-brain"></i>
+            </div>
+            <div>
+              <h3 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--gray-900);">Tahmin Analizi</h3>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--gray-600);">Gelecek satış projeksiyonu</p>
+            </div>
+          </div>
+          <div style="background: white; border-radius: 1rem; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <span style="font-size: 0.875rem; color: var(--gray-600);">Yarın tahmini:</span>
+              <span style="font-size: 1.5rem; font-weight: 800; color: var(--primary-600);">247</span>
+            </div>
+            <div style="width: 100%; height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden;">
+              <div style="height: 100%; background: var(--gradient-primary); width: 78%; animation: progress-fill 2s ease-out;"></div>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.75rem; color: var(--gray-500);">
+              <i class="fas fa-lightbulb" style="margin-right: 0.5rem; color: var(--warning-500);"></i>
+              %12 artış bekleniyor. Kahve stoklarını kontrol edin.
+            </p>
+          </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.05)); border: 2px solid rgba(16, 185, 129, 0.2); border-radius: 1.5rem; padding: 2rem;">
+          <div style="display: flex; items: center; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="width: 48px; height: 48px; background: var(--gradient-success); border-radius: 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
+              <i class="fas fa-chart-pie"></i>
+            </div>
+            <div>
+              <h3 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--gray-900);">Optimizasyon</h3>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--gray-600);">Verimlilik önerileri</p>
+            </div>
+          </div>
+          <div style="background: white; border-radius: 1rem; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.2);">
+            <div style="display: flex; items: center; gap: 0.75rem; margin-bottom: 1rem;">
+              <div style="width: 12px; height: 12px; background: #10b981; border-radius: 50%;"></div>
+              <span style="font-size: 0.875rem; color: var(--gray-700); font-weight: 500;">Ana makine optimum performansta</span>
+            </div>
+            <div style="display: flex; items: center; gap: 0.75rem; margin-bottom: 1rem;">
+              <div style="width: 12px; height: 12px; background: #f59e0b; border-radius: 50%;"></div>
+              <span style="font-size: 0.875rem; color: var(--gray-700); font-weight: 500;">Yedek makine için bakım önerisi</span>
+            </div>
+            <div style="margin-top: 1rem; padding: 1rem; background: var(--success-50); border-radius: 0.75rem; border-left: 4px solid var(--success-500);">
+              <p style="margin: 0; font-size: 0.75rem; color: var(--success-700); font-weight: 600;">
+                <i class="fas fa-star" style="margin-right: 0.5rem;"></i>
+                Öğle saatlerinde ek makine aktifleştirin
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(217, 119, 6, 0.05)); border: 2px solid rgba(245, 158, 11, 0.2); border-radius: 1.5rem; padding: 2rem;">
+          <div style="display: flex; items: center; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="width: 48px; height: 48px; background: var(--gradient-warning); border-radius: 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
+              <i class="fas fa-users"></i>
+            </div>
+            <div>
+              <h3 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--gray-900);">Müşteri Davranışı</h3>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--gray-600);">Kullanım desenleri</p>
+            </div>
+          </div>
+          <div style="background: white; border-radius: 1rem; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.2);">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+              <div style="text-align: center;">
+                <div style="font-size: 1.25rem; font-weight: 800; color: var(--warning-600);">08:30</div>
+                <div style="font-size: 0.75rem; color: var(--gray-500);">Sabah Yoğunluğu</div>
+              </div>
+              <div style="text-align: center;">
+                <div style="font-size: 1.25rem; font-weight: 800; color: var(--warning-600);">14:15</div>
+                <div style="font-size: 0.75rem; color: var(--gray-500);">Öğle Yoğunluğu</div>
+              </div>
+            </div>
+            <div style="height: 40px; background: var(--warning-50); border-radius: 0.5rem; position: relative; overflow: hidden; margin-bottom: 1rem;">
+              <div style="position: absolute; bottom: 0; left: 0; height: 80%; width: 30%; background: var(--warning-300); border-radius: 0.5rem 0 0 0.5rem;"></div>
+              <div style="position: absolute; bottom: 0; left: 30%; height: 60%; width: 40%; background: var(--warning-400);"></div>
+              <div style="position: absolute; bottom: 0; right: 0; height: 90%; width: 30%; background: var(--warning-500); border-radius: 0 0.5rem 0.5rem 0;"></div>
+            </div>
+            <p style="margin: 0; font-size: 0.75rem; color: var(--gray-500);">
+              <i class="fas fa-clock" style="margin-right: 0.5rem; color: var(--warning-500);"></i>
+              İki ana yoğunluk dönemi tespit edildi
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top: 4rem; padding: 2rem; background: rgba(248, 250, 252, 0.8); border-radius: 2rem; border: 1px solid var(--gray-200); text-align: center;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+        <div>
+          <div style="font-size: 2rem; font-weight: 900; color: var(--primary-600); margin-bottom: 0.5rem;" id="total-machines">2</div>
+          <div style="font-size: 0.875rem; color: var(--gray-600);">Aktif Makine</div>
+        </div>
+        <div>
+          <div style="font-size: 2rem; font-weight: 900; color: var(--success-600); margin-bottom: 0.5rem;" id="uptime">99.8%</div>
+          <div style="font-size: 0.875rem; color: var(--gray-600);">Çalışma Süresi</div>
+        </div>
+        <div>
+          <div style="font-size: 2rem; font-weight: 900; color: var(--warning-600); margin-bottom: 0.5rem;" id="avg-response">1.2s</div>
+          <div style="font-size: 0.875rem; color: var(--gray-600);">Ortalama Yanıt</div>
+        </div>
+      </div>
+      
+      
+    </footer>
+  </main>
+
+  <div class="realtime-badge" id="connection-status">
+    <div class="pulse-dot"></div>
+    <span>Bağlanıyor...</span>
+  </div>
+
+  <style>
+    @keyframes progress-fill {
+      0% { width: 0%; }
+      100% { width: 78%; }
+    }
+
+    @keyframes float-up {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .stats-grid > * {
+      animation: float-up 0.8s ease-out forwards;
+    }
+
+    .stats-grid > *:nth-child(1) { animation-delay: 0.1s; }
+    .stats-grid > *:nth-child(2) { animation-delay: 0.2s; }
+    .stats-grid > *:nth-child(3) { animation-delay: 0.3s; }
+
+    .device-grid > * {
+      animation: float-up 0.8s ease-out forwards;
+    }
+
+    .device-grid > *:nth-child(1) { animation-delay: 0.4s; }
+    .device-grid > *:nth-child(2) { animation-delay: 0.5s; }
+
+    @media (max-width: 768px) {
+      .realtime-badge {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.75rem;
+        padding: 0.75rem 1rem;
+      }
+    }
+
+    @media print {
+      .loading-screen,
+      .realtime-badge,
+      .header-btn {
+        display: none !important;
+      }
+      
+      body {
+        background: white !important;
+      }
+      
+      .stat-card,
+      .status-section {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+      }
+    }
+
+    @media (prefers-contrast: high) {
+      :root {
+        --gray-100: #000000;
+        --gray-900: #ffffff;
+        --primary-500: #0000ff;
+        --success-500: #008000;
+        --error-500: #ff0000;
+        --warning-500: #ffff00;
+      }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.js" defer></script>
+  
+  <script>
+    function loadStylesheet(href) {
+      return new Promise((resolve, reject) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        link.onload = resolve;
+        link.onerror = reject;
+        document.head.appendChild(link);
+      });
+    }
+
+    Promise.all([
+      loadStylesheet('index.css').catch(() => console.log('External CSS not found, using inline styles')),
+    ]).then(() => {
+      console.log('🎨 Stylesheets loaded successfully');
+    });
+
+    window.addEventListener('error', (e) => {
+      console.error('Global error:', e.error);
+    });
+
+    if ('PerformanceObserver' in window) {
+      const observer = new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        entries.forEach(entry => {
+          if (entry.entryType === 'navigation') {
+            console.log('📊 Page load time:', entry.loadEventEnd - entry.loadEventStart, 'ms');
+          }
+        });
+      });
+      observer.observe({ entryTypes: ['navigation'] });
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', async () => {
+        try {
+          const registration = await navigator.serviceWorker.register('/sw.js');
+          console.log('✅ Service Worker registered successfully');
+        } catch (error) {
+          console.log('❌ Service Worker registration failed:', error);
+        }
+      });
+    }
+
+    function applyTheme() {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      
+      if (prefersDark) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      
+      if (prefersReducedMotion) {
+        document.documentElement.setAttribute('data-motion', 'reduced');
+      }
+    }
+
+    applyTheme();
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+    window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', applyTheme);
+  </script>
+
+  <script src="index.js" defer onerror="console.error('Main dashboard script failed to load')"></script>
+</body>
+</html>
